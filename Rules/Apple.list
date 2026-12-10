@@ -1,0 +1,24 @@
+# Apple 补充规则，适用于 Mihomo 的 classical / text 规则集。
+# 上游快照取自 liandu2024/clash 的 list/Apple.list
+# https://github.com/liandu2024/clash/blob/2938c7f9fca67b88d7ecae594100c9c0c4be61ed/list/Apple.list
+# 更新时将上游差异合并到下方上游段，保留末尾的本地补充，并更新上方快照链接。
+
+# 上游规则
+DOMAIN-KEYWORD,apple-relay
+DOMAIN-SUFFIX,apple-relay.cloudflare.com
+DOMAIN-SUFFIX,apple-relay.apple.com
+
+# Apple Intelligence：
+DOMAIN-SUFFIX,guzzoni.apple.com
+DOMAIN-SUFFIX,smoot.apple.com
+DOMAIN-SUFFIX,apple-relay.fastly-edge.com
+DOMAIN-SUFFIX,cp4.cloudflare.com
+DOMAIN-SUFFIX,gspe1-ssl.ls.apple.com
+DOMAIN-SUFFIX,gateway.icloud.com
+DOMAIN-SUFFIX,apps.mzstatic.com
+DOMAIN-SUFFIX,apple-dns.net
+
+# 本地补充 · iCloud Mail 发信
+# Mac 连接 smtp.mail.me.com:587 时，OpenClash 识别到下面的 CNAME。此前它落入“其他”代理并在 SMTP 欢迎语前超时。
+# 仅匹配这个完整主机名。出站由调用此清单的 Apple 策略组决定，直连发信时该组应选择“直连”。
+DOMAIN,smtp.mail.me.com.akadns.net
